@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavana 💘</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: system-ui, Arial, sans-serif;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background: linear-gradient(135deg,#fff0f6,#ffe3ec);
+    overflow:hidden;
+  }
+
+  .card{
+    background:white;
+    padding:28px;
+    border-radius:22px;
+    text-align:center;
+    width:min(520px,90vw);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+  }
+
+  h1{
+    font-size:clamp(26px,4vw,38px);
+    margin-bottom:16px;
+  }
+
+  .box{
+    font-size:72px;
+    margin:10px 0 20px;
+    animation:bounce 1.6s infinite;
+  }
+
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+  }
+
+  .btns{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+  }
+
+  button{
+    padding:12px 20px;
+    font-size:16px;
+    border-radius:14px;
+    border:none;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  .yes{
+    background:#ff4d88;
+    color:white;
+  }
+
+  .no{
+    background:#eee;
+    position:relative;
+  }
+
+  .result{
+    display:none;
+    margin-top:18px;
+    padding:14px;
+    border-radius:16px;
+    background:#fff0f6;
+    font-weight:700;
+  }
+
+  .confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:14px;
+    animation:fall 1.5s linear forwards;
+  }
+
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(720deg);opacity:0}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Kavana will you be my valentine 💘</h1>
+
+  <div class="box" id="box">🐻💐</div>
+
+  <div class="btns">
+    <button class="yes" id="yesBtn">Yes 💖</button>
+    <button class="no" id="noBtn" tabindex="-1">No 🙈</button>
+  </div>
+
+  <div class="result" id="result">
+    <div style="font-size:22px;">Best decision ever 😌💖</div>
+    <div style="margin-top:8px;">I love you na gubachi 🥹💗</div>
+  </div>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn  = document.getElementById("noBtn");
+  const result = document.getElementById("result");
+  const box    = document.getElementById("box");
+
+  function moveNo(){
+    const r=noBtn.getBoundingClientRect();
+    const x=Math.random()*(window.innerWidth-r.width);
+    const y=Math.random()*(window.innerHeight-r.height);
+    noBtn.style.position="fixed";
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+  }
+
+  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("click", e => { e.preventDefault(); moveNo(); });
+
+  document.addEventListener("mousemove", e=>{
+    const r=noBtn.getBoundingClientRect();
+    const cx=r.left+r.width/2;
+    const cy=r.top+r.height/2;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<120) moveNo();
+  });
+
+  yesBtn.addEventListener("click", ()=>{
+    result.style.display="block";
+    box.textContent="🐻💖";
+    yesBtn.disabled=true;
+    noBtn.style.display="none";
+
+    for(let i=0;i<60;i++){
+      const c=document.createElement("div");
+      c.className="confetti";
+      c.style.left=Math.random()*100+"vw";
+      c.style.background=["#ff4d88","#ff85a2","#ffd1dc","#ffcc00"][Math.floor(Math.random()*4)];
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),2000);
+    }
+  });
+</script>
+
+</body>
+</html>
